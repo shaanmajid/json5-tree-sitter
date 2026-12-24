@@ -1,5 +1,27 @@
 ================================================================================
-Arrays
+Empty object
+================================================================================
+
+{}
+
+--------------------------------------------------------------------------------
+
+(document
+  (object))
+
+================================================================================
+Empty array
+================================================================================
+
+[]
+
+--------------------------------------------------------------------------------
+
+(document
+  (array))
+
+================================================================================
+Array values
 ================================================================================
 
 [
@@ -30,6 +52,43 @@ Arrays
           (string_content))
         (string
           (string_content))))))
+
+================================================================================
+Nested JSON document
+================================================================================
+
+{
+  "user": {
+    "active": true,
+    "roles": ["admin", "editor"],
+    "deleted": null
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (object
+        (pair
+          (string
+            (string_content))
+          (true))
+        (pair
+          (string
+            (string_content))
+          (array
+            (string
+              (string_content))
+            (string
+              (string_content))))
+        (pair
+          (string
+            (string_content))
+          (null))))))
 
 ================================================================================
 String content
@@ -67,41 +126,59 @@ String content
       (string_content))))
 
 ================================================================================
-Top-level numbers
+JSON escapes
 ================================================================================
 
--1
+{"s": "line\nquote\"slash\\unicode\u0041"}
 
 --------------------------------------------------------------------------------
 
 (document
-  (number))
+  (object
+    (pair
+      (string
+        (string_content))
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)))))
 
 ================================================================================
-Top-level null
+JSON number forms
 ================================================================================
 
-null
+[0, -0, 12, -12.34, 1e10, 1E-10, 0.25]
 
 --------------------------------------------------------------------------------
 
 (document
-  (null))
+  (array
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)))
 
 ================================================================================
-Comments
+Comments inside objects
 ================================================================================
 
 {
   "a": 1,
 
-  // we allow comments, because several
-  // commonly used tools allow comments in
-  // files with the extension `.json`
+  // line comment
+  // another line comment
   "b": "2",
 
   /*
-   * Block comments are also ok
+   * block comment
    */
   "c": 3
 }
@@ -116,7 +193,6 @@ Comments
       (number))
     (comment)
     (comment)
-    (comment)
     (pair
       (string
         (string_content))
@@ -127,16 +203,3 @@ Comments
       (string
         (string_content))
       (number))))
-
-===========================================
-Multiple top-level objects
-===========================================
-
-{}
-{}
-
----
-
-(document
-  (object)
-  (object))

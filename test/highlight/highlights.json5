@@ -1,0 +1,33 @@
+{
+// <- punctuation.bracket
+  name: 'Ada',
+  // <- property
+        // <- string
+  //         ^ punctuation.delimiter
+  "active": true,
+  // <- property
+            // <- constant.builtin
+  'legacy-key': false,
+  // <- property
+                // <- constant.builtin
+  values: [+1, NaN, null],
+  // <- property
+          // <- punctuation.bracket
+           // <- number
+             // <- punctuation.delimiter
+               // <- number
+                  // <- punctuation.delimiter
+                    // <- constant.builtin
+                        // <- punctuation.bracket
+  path: "line\nnext",
+  // <- property
+        // <- string
+             // <- escape
+  //                ^ punctuation.delimiter
+  // highlight assertions are also JSON5 line comments
+  block: /* kept */ 'text'
+  // <- property
+         // <- comment
+                    // <- string
+}
+// <- punctuation.bracket
