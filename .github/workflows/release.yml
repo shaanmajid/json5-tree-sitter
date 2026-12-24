@@ -264,8 +264,8 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
 
-  publish-npm:
-    name: Publish to npm
+  stage-npm:
+    name: Stage for npm approval
     if: ${{ !inputs.dry-run }}
     needs: [validate, build-wasm, pack-npm, build-python-sdist, build-python-wheels]
     runs-on: ubuntu-latest
@@ -287,8 +287,8 @@ jobs:
           name: npm-package
           path: dist
 
-      - name: Publish npm package
-        run: npm publish --provenance --ignore-scripts --access public --tag "$NPM_TAG" dist/*.tgz
+      - name: Stage npm package
+        run: npm stage publish --provenance --ignore-scripts --access public --tag "$NPM_TAG" dist/*.tgz
         env:
           NPM_TAG: ${{ contains(needs.validate.outputs.tag, '-rc.') && 'next' || 'latest' }}
 
@@ -316,9 +316,9 @@ jobs:
   publish-github:
     name: Tag and publish GitHub release
     if: ${{ !inputs.dry-run }}
-    needs: [validate, build-wasm, publish-crates, publish-npm, publish-pypi]
+    needs: [validate, build-wasm, publish-crates, stage-npm, publish-pypi]
     runs-on: ubuntu-latest
-    environment: github-release
+    environment: github-release # Require reviewer approval after the staged npm version is public.
     permissions:
       attestations: write # publish build provenance attestations
       contents: write # create tag and GitHub release with assets
