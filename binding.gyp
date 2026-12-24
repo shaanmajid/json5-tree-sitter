@@ -21,7 +21,6 @@
           "msvs_settings": {
             "VCCLCompilerTool": {
               "AdditionalOptions": [
-                "/std:c11",
                 "/utf-8",
               ],
             },
