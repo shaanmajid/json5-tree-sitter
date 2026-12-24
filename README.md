@@ -1,17 +1,95 @@
-# tree-sitter-json
+# json5-tree-sitter
 
-[![CI][ci]](https://github.com/tree-sitter/tree-sitter-json/actions/workflows/ci.yml)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
-[![crates][crates]](https://crates.io/crates/tree-sitter-json)
-[![npm][npm]](https://www.npmjs.com/package/tree-sitter-json)
-[![pypi][pypi]](https://pypi.org/project/tree-sitter-json)
+A [JSON5](https://json5.org/) grammar for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/),
+derived from [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json).
 
-JSON grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+```json5
+{
+  // Unquoted identifier keys and single-quoted strings
+  name: 'Ada',
+  offsets: [+1, .5, 0x10, Infinity,],
+}
+```
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter/tree-sitter-json/ci.yml?logo=github&label=CI
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
-[npm]: https://img.shields.io/npm/v/tree-sitter-json?logo=npm
-[crates]: https://img.shields.io/crates/v/tree-sitter-json?logo=rust
-[pypi]: https://img.shields.io/pypi/v/tree-sitter-json?logo=pypi&logoColor=ffd242
+## Packages
+
+Published packages use `json5-tree-sitter`:
+
+| Ecosystem | Package / Target | Entry Point |
+| --- | --- | --- |
+| Node.js | `json5-tree-sitter` | `require("json5-tree-sitter")` |
+| Rust | `json5-tree-sitter` | `json5_tree_sitter::LANGUAGE` |
+| Python | `json5-tree-sitter` | `json5_tree_sitter.language()` |
+| Go | `github.com/shaanmajid/json5-tree-sitter/bindings/go` | `tree_sitter_json5.Language()` |
+| C | `pkg-config --cflags --libs json5-tree-sitter` | `#include <tree_sitter/json5-tree-sitter.h>` / `tree_sitter_json5()` |
+| SwiftPM | `https://github.com/shaanmajid/json5-tree-sitter` (`TreeSitterJSON5`) | `tree_sitter_json5()` |
+| WebAssembly | `json5-tree-sitter.wasm` | `Language.load("json5-tree-sitter.wasm")` |
+
+The generated parser targets Tree-sitter language ABI 15 (`source.json5`, `.json5`).
+
+## Usage
+
+### Node.js
+
+```js
+const Parser = require("tree-sitter");
+const JSON5 = require("json5-tree-sitter");
+
+const parser = new Parser();
+parser.setLanguage(JSON5);
+const tree = parser.parse("{name: 'Ada', offsets: [+1, .5, 0x10,]}");
+console.log(tree.rootNode.toString());
+```
+
+### Rust
+
+```rust
+let mut parser = tree_sitter::Parser::new();
+parser.set_language(&json5_tree_sitter::LANGUAGE.into()).unwrap();
+let tree = parser.parse("{name: 'Ada', offsets: [+1, .5, 0x10,]}", None).unwrap();
+assert!(!tree.root_node().has_error());
+```
+
+### Python
+
+```python
+import tree_sitter
+import json5_tree_sitter
+
+parser = tree_sitter.Parser(tree_sitter.Language(json5_tree_sitter.language()))
+tree = parser.parse(b"{name: 'Ada', offsets: [+1, .5, 0x10,]}")
+assert not tree.root_node.has_error
+```
+
+## Syntax Tree & Notes
+
+- A `document` contains a single JSON5 value (`_value`: `object`, `array`, `string`, `number`, `true`, `false`, or `null`).
+- Object members are `pair` nodes with `key` (`string` or `identifier`) and `value` (`_value`) fields.
+- Strings expose `string_content` and `escape_sequence` children. Comments (`comment`) are extras.
+- Unquoted identifier keys use pinned Unicode 10.0 ranges from `json5@2.2.3` (`grammar/identifier-ranges.js`) so grammar generation is deterministic across Node versions.
+- Literal NUL bytes (`\0`) inside strings or comments can produce parse errors due to Tree-sitter's C lexer conventions; escaped `"\u0000"` and `"\0"` work as expected.
+
+## Development
+
+```sh
+npm ci
+npm exec -- tree-sitter generate --abi=15
+npm exec -- tree-sitter test
+npm run lint
+npm run test:json5
+```
+
+Binding tests (from a checkout with toolchains installed):
+
+```sh
+npm test  # Node
+cargo test --locked  # Rust
+go test ./bindings/go  # Go
+swift test  # Swift
+uv run --no-project --with-editable ".[core]" python -m unittest discover -s bindings/python/tests  # Python
+cmake -S . -B build && cmake --build build  # C
+```
+
+## License
+
+MIT. Derived from [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json); see [LICENSE](LICENSE) for full attribution including the `json5@2.2.3` Unicode table notice and `test/fixtures/json5-tests/LICENSE.md` for the vendored upstream test suite.
