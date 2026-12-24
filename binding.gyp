@@ -1,7 +1,7 @@
 {
   "targets": [
     {
-      "target_name": "tree_sitter_json_binding",
+      "target_name": "tree_sitter_json5_binding",
       "dependencies": [
         "<!(node -p \"require('node-addon-api').targets\"):node_addon_api_except",
       ],
@@ -18,10 +18,14 @@
             "-std=c11",
           ],
         }, { # OS == "win"
-          "cflags_c": [
-            "/std:c11",
-            "/utf-8",
-          ],
+          "msvs_settings": {
+            "VCCLCompilerTool": {
+              "AdditionalOptions": [
+                "/std:c11",
+                "/utf-8",
+              ],
+            },
+          },
         }],
       ],
     }

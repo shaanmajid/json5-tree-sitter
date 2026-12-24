@@ -2,7 +2,7 @@
 
 typedef struct TSLanguage TSLanguage;
 
-extern "C" TSLanguage *tree_sitter_json();
+extern "C" const TSLanguage *tree_sitter_json5(void);
 
 // "tree-sitter", "language" hashed with BLAKE2
 const napi_type_tag LANGUAGE_TYPE_TAG = {
@@ -10,11 +10,12 @@ const napi_type_tag LANGUAGE_TYPE_TAG = {
 };
 
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
-    exports["name"] = Napi::String::New(env, "json");
-    auto language = Napi::External<TSLanguage>::New(env, tree_sitter_json());
+    exports["name"] = Napi::String::New(env, "json5");
+    auto language = Napi::External<TSLanguage>::New(
+        env, const_cast<TSLanguage *>(tree_sitter_json5()));
     language.TypeTag(&LANGUAGE_TYPE_TAG);
     exports["language"] = language;
     return exports;
 }
 
-NODE_API_MODULE(tree_sitter_json_binding, Init)
+NODE_API_MODULE(tree_sitter_json5_binding, Init)

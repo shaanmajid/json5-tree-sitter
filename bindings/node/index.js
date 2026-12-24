@@ -1,11 +1,33 @@
-const root = require("path").join(__dirname, "..", "..");
+const fs = require("node:fs");
+const path = require("node:path");
 
-module.exports =
-  typeof process.versions.bun === "string"
-    // Support `bun build --compile` by being statically analyzable enough to find the .node file at build-time
-    ? require(`../../prebuilds/${process.platform}-${process.arch}/tree-sitter-json.node`)
+const root = path.join(__dirname, "..", "..");
+
+const binding =
+  typeof process.versions.bun === "string" && Bun.isStandaloneExecutable
+    // Support `bun build --compile` by keeping the prebuild path statically analyzable.
+    ? process.platform === "linux"
+      ? require(`../../prebuilds/linux-${process.arch}/json5-tree-sitter.glibc.node`)
+      : require(`../../prebuilds/${process.platform}-${process.arch}/json5-tree-sitter.node`)
     : require("node-gyp-build")(root);
 
 try {
-  module.exports.nodeTypeInfo = require("../../src/node-types.json");
+  binding.nodeTypeInfo = require("../../src/node-types.json");
 } catch (_) {}
+
+Object.defineProperty(binding, "HIGHLIGHTS_QUERY", {
+  configurable: true,
+  enumerable: true,
+  get() {
+    delete binding.HIGHLIGHTS_QUERY;
+    try {
+      binding.HIGHLIGHTS_QUERY = fs.readFileSync(
+        path.join(root, "queries", "highlights.scm"),
+        "utf8",
+      );
+    } catch (_) {}
+    return binding.HIGHLIGHTS_QUERY;
+  },
+});
+
+module.exports = binding;

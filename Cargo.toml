@@ -1,30 +1,41 @@
 [package]
-name = "tree-sitter-json"
-description = "JSON grammar for tree-sitter"
-version = "0.24.8"
+name = "json5-tree-sitter"
+description = "JSON5 grammar for tree-sitter"
+version = "0.1.0-rc.1"
 authors = [
-  "Max Brunsfeld <maxbrunsfeld@gmail.com>",
-  "Amaan Qureshi <amaanq12@gmail.com>",
+  "Shaan Majid <dev@majid.email>",
 ]
 license = "MIT"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "json"]
-categories = ["parsing", "text-editors"]
-repository = "https://github.com/tree-sitter/tree-sitter-json"
+keywords = ["incremental", "parsing", "tree-sitter", "json5"]
+categories = ["parser-implementations", "parsing", "text-editors"]
+repository = "https://github.com/shaanmajid/json5-tree-sitter"
+documentation = "https://docs.rs/json5-tree-sitter"
 edition = "2021"
 autoexamples = false
 
 build = "bindings/rust/build.rs"
-include = ["LICENSE", "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json"]
+include = [
+  "/LICENSE",
+  "/README.md",
+  "/bindings/rust/*",
+  "/grammar.js",
+  "/grammar/identifier-ranges.js",
+  "/queries/*",
+  "/src/parser.c",
+  "/src/*.json",
+  "/src/tree_sitter/*.h",
+  "/tree-sitter.json",
+]
 
 [lib]
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter-language = "0.1"
+tree-sitter-language = "0.1.6"
 
 [build-dependencies]
-cc = "1.1"
+cc = "1.2"
 
 [dev-dependencies]
-tree-sitter = "0.24"
+tree-sitter = "0.27.3"
