@@ -54,8 +54,8 @@
     "root": true,
     "fields": {},
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
           "type": "_value",
@@ -87,6 +87,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
           {
             "type": "string",
             "named": true
@@ -129,6 +133,10 @@
     "named": false
   },
   {
+    "type": "'",
+    "named": false
+  },
+  {
     "type": ",",
     "named": false
   },
@@ -146,7 +154,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "escape_sequence",
@@ -154,6 +163,10 @@
   },
   {
     "type": "false",
+    "named": true
+  },
+  {
+    "type": "identifier",
     "named": true
   },
   {

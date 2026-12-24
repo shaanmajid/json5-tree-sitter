@@ -1,7 +1,7 @@
-(pair
-  key: (_) @string.special.key)
-
 (string) @string
+
+(pair
+  key: (_) @property)
 
 (number) @number
 
@@ -14,3 +14,15 @@
 (escape_sequence) @escape
 
 (comment) @comment
+
+[
+  "{"
+  "}"
+  "["
+  "]"
+] @punctuation.bracket
+
+[
+  ":"
+  ","
+] @punctuation.delimiter

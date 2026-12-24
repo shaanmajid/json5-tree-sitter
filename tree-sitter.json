@@ -1,28 +1,33 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "json",
-      "camelcase": "JSON",
-      "scope": "source.json",
+      "name": "json5",
+      "camelcase": "JSON5",
+      "title": "JSON5",
+      "class-name": "TreeSitterJSON5",
+      "scope": "source.json5",
       "path": ".",
       "file-types": [
-        "json"
+        "json5"
       ],
+      "injection-regex": "^json5$",
       "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
-    "version": "0.24.8",
+    "version": "0.1.0-rc.1",
     "license": "MIT",
-    "description": "JSON grammar for tree-sitter",
+    "description": "JSON5 grammar for tree-sitter",
     "authors": [
       {
-        "name": "Max Brunsfeld",
-        "email": "maxbrunsfeld@gmail.com"
+        "name": "Shaan Majid",
+        "email": "dev@majid.email",
+        "url": "https://github.com/shaanmajid"
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-json"
+      "repository": "https://github.com/shaanmajid/json5-tree-sitter"
     }
   },
   "bindings": {
