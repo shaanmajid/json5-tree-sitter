@@ -1,6 +1,6 @@
 {
   "name": "json5-tree-sitter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JSON5 grammar for tree-sitter",
   "repository": {
     "type": "git",

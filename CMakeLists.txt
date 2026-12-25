@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.13)
 
-set(JSON5_VERSION "0.1.0")
+set(JSON5_VERSION "0.1.1")
 string(REGEX MATCH "^[0-9]+[.][0-9]+[.][0-9]+" JSON5_BASE_VERSION "${JSON5_VERSION}")
 
 project(json5-tree-sitter
