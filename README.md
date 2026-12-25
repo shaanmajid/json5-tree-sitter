@@ -90,6 +90,8 @@ uv run --no-project --with-editable ".[core]" python -m unittest discover -s bin
 cmake -S . -B build && cmake --build build  # C
 ```
 
+After `npm ci`, run `uv run scripts/bump-version.py 0.1.2` (or `0.1.2-rc.1`) to update the manifests, lockfiles and generated parser. Review the diff before committing.
+
 ## License
 
 MIT. Derived from [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json); see [LICENSE](LICENSE) for full attribution including the `json5@2.2.3` Unicode table notice and `test/fixtures/json5-tests/LICENSE.md` for the vendored upstream test suite.
