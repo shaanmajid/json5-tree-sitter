@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "json5-tree-sitter"
 description = "JSON5 grammar for tree-sitter"
-version = "0.1.0rc1"
+version = "0.1.0"
 keywords = ["incremental", "parsing", "tree-sitter", "json5"]
 classifiers = [
   "Intended Audience :: Developers",

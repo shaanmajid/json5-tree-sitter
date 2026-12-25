@@ -1,6 +1,6 @@
 LANGUAGE_NAME := json5-tree-sitter
 HOMEPAGE_URL := https://github.com/shaanmajid/json5-tree-sitter
-VERSION := 0.1.0-rc.1
+VERSION := 0.1.0
 DESCRIPTION := JSON5 grammar for tree-sitter
 
 # repository
