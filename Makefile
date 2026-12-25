@@ -80,6 +80,8 @@ $(PARSER): $(SRC_DIR)/grammar.json
 	$(TS) generate --abi=15 $^
 
 install: all
+	install -d '$(DESTDIR)$(DATADIR)'/licenses/$(LANGUAGE_NAME)
+	install -m644 LICENSE '$(DESTDIR)$(DATADIR)'/licenses/$(LANGUAGE_NAME)
 	install -d '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/json5 '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter '$(DESTDIR)$(PCLIBDIR)' '$(DESTDIR)$(LIBDIR)'
 	install -m644 bindings/c/tree_sitter/$(LANGUAGE_NAME).h '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter/$(LANGUAGE_NAME).h
 	install -m644 $(LANGUAGE_NAME).pc '$(DESTDIR)$(PCLIBDIR)'/$(LANGUAGE_NAME).pc
@@ -98,6 +100,7 @@ ifneq ($(wildcard queries/*.scm),)
 endif
 
 uninstall:
+	$(RM) '$(DESTDIR)$(DATADIR)'/licenses/$(LANGUAGE_NAME)/LICENSE
 	$(RM) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).a \
 		'$(DESTDIR)$(INCLUDEDIR)'/tree_sitter/$(LANGUAGE_NAME).h \
 		'$(DESTDIR)$(PCLIBDIR)'/$(LANGUAGE_NAME).pc

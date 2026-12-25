@@ -66,6 +66,7 @@ set_target_properties(json5-tree-sitter
 configure_file(bindings/c/json5-tree-sitter.pc.in
                "${CMAKE_CURRENT_BINARY_DIR}/json5-tree-sitter.pc" @ONLY)
 
+install(FILES LICENSE DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/json5-tree-sitter")
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bindings/c/tree_sitter"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
         FILES_MATCHING PATTERN "*.h")

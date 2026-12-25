@@ -8,6 +8,7 @@ trap 'rm -rf "$work"' EXIT
 test_install() {
     local prefix=$1 libdir
     local -a flags
+    cmp LICENSE "$prefix/share/licenses/json5-tree-sitter/LICENSE"
     export PKG_CONFIG_LIBDIR="$prefix/lib/pkgconfig:$prefix/lib64/pkgconfig"
     libdir=$(pkg-config --variable=libdir json5-tree-sitter)
     read -ra flags <<< "$(pkg-config --cflags --libs json5-tree-sitter)"
@@ -24,7 +25,7 @@ test_install "$work/cmake"
 
 # Make builds in place. Copy only the source inputs to protect local artifacts.
 mkdir "$work/src" "$work/bindings"
-cp -R Makefile grammar.js grammar queries "$work/"
+cp -R Makefile LICENSE grammar.js grammar queries "$work/"
 cp -R bindings/c "$work/bindings/"
 cp -R src/grammar.json src/parser.c src/tree_sitter "$work/src/"
 make -C "$work" PREFIX="$work/make" install
