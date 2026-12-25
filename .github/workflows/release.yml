@@ -288,7 +288,7 @@ jobs:
           path: dist
 
       - name: Stage npm package
-        run: npm stage publish --provenance --ignore-scripts --access public --tag "$NPM_TAG" dist/*.tgz
+        run: npm stage publish --provenance --ignore-scripts --access public --tag "$NPM_TAG" ./dist/*.tgz
         env:
           NPM_TAG: ${{ contains(needs.validate.outputs.tag, '-rc.') && 'next' || 'latest' }}
 
