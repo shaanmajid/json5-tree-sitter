@@ -49,7 +49,7 @@ jobs:
       - name: Run upstream json5-tests and oracle suite
         run: npm run test:json5
 
-      - name: Lint grammar
+      - name: Lint JavaScript
         run: npm run lint
 
       - name: Verify identifier tables

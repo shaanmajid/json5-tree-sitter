@@ -1,0 +1,21 @@
+{
+  "env": { "node": true },
+  "rules": { "no-undef": "error", "no-unused-vars": ["error", { "argsIgnorePattern": "^_$" }] },
+  "overrides": [
+    { "files": ["bindings/node/index.js"], "globals": { "Bun": "readonly" } },
+    {
+      "files": ["grammar.js"],
+      "globals": {
+        "alias": "readonly",
+        "choice": "readonly",
+        "field": "readonly",
+        "grammar": "readonly",
+        "optional": "readonly",
+        "prec": "readonly",
+        "repeat": "readonly",
+        "seq": "readonly",
+        "token": "readonly"
+      }
+    }
+  ]
+}

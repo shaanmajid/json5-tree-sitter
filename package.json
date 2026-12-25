@@ -40,10 +40,8 @@
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "eslint": "^9.39.5",
-    "eslint-config-treesitter": "^1.0.2",
-    "globals": "^17.15.1",
     "json5": "2.2.3",
+    "oxlint": "^1.99.0",
     "prebuildify": "^6.0.1",
     "tree-sitter": "^0.25.1",
     "tree-sitter-cli": "0.27.3"
@@ -58,7 +56,7 @@
   },
   "scripts": {
     "install": "node-gyp-build",
-    "lint": "eslint grammar.js",
+    "lint": "oxlint --deny-warnings grammar.js scripts bindings/node",
     "start": "tree-sitter build --wasm && tree-sitter playground",
     "test": "node --test bindings/node/*_test.js",
     "test:json5": "node scripts/test-json5.js"

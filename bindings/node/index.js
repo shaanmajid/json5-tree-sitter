@@ -13,7 +13,7 @@ const binding =
 
 try {
   binding.nodeTypeInfo = require("../../src/node-types.json");
-} catch (_) {}
+} catch {}
 
 Object.defineProperty(binding, "HIGHLIGHTS_QUERY", {
   configurable: true,
@@ -25,7 +25,7 @@ Object.defineProperty(binding, "HIGHLIGHTS_QUERY", {
         path.join(root, "queries", "highlights.scm"),
         "utf8",
       );
-    } catch (_) {}
+    } catch {}
     return binding.HIGHLIGHTS_QUERY;
   },
 });
