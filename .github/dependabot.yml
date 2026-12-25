@@ -16,6 +16,10 @@ updates:
     directory: /
     schedule: { interval: monthly }
     cooldown: { default-days: 7 }
+    # Update the Unicode tables and their pinned oracle together.
+    ignore:
+      - dependency-name: json5
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
   - package-ecosystem: pip
     directory: /
     schedule: { interval: monthly }

@@ -56,10 +56,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read Tree-sitter CLI version
+        id: cli
+        run: jq -r '"version=" + .devDependencies["tree-sitter-cli"]' package.json >> "$GITHUB_OUTPUT"
+
       - name: Set up Tree-sitter CLI
         uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
         with:
-          tree-sitter-ref: v0.27.3
+          tree-sitter-ref: v${{ steps.cli.outputs.version }}
 
       - name: Build WebAssembly binary
         run: tree-sitter build --wasm -o json5-tree-sitter.wasm
